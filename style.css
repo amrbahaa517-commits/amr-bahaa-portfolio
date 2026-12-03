@@ -280,3 +280,5 @@ html,body,.card,.proj,.cert,.tag,#langBtn,.themebtn{transition:background-color 
 :lang(ar) .split i.serif,:lang(zh) .split i.serif{font-style:normal}
 [data-theme=dark] h1,[data-theme=dark] h2{text-shadow:none}
 .section.dark h2,.section.dark .eyebrow,.section.dark .note,.section.dark p{text-shadow:none}
+@media(max-width:980px){.p-badge{top:auto;bottom:22px;right:-34px;white-space:nowrap}[dir=rtl] .p-badge{right:auto;left:-34px}}
+@media(max-width:980px) and (min-width:600px){.p-badge{top:20px;bottom:auto}}
