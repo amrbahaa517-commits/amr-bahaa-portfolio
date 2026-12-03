@@ -67,3 +67,13 @@ footer{border-top:1px solid var(--line);padding:1.8rem clamp(1rem,5vw,4rem);disp
 @keyframes draw{to{stroke-dashoffset:0}}@keyframes pop{to{transform:scale(1)}}@keyframes beat{50%{transform:scale(1.35)}}
 .logo:hover .mark{animation:wob .6s}@keyframes wob{30%{transform:rotate(-8deg) scale(1.06)}60%{transform:rotate(5deg)}}
 @media(prefers-reduced-motion:reduce){.mark rect,.mark path{stroke-dashoffset:0!important}.mark .dot{transform:none!important}}
+
+.earlier{margin-top:3.5rem}.erow{display:grid;grid-template-columns:1fr 2fr auto;gap:1.5rem;align-items:center;padding:1.2rem 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);transition:.3s}.erow:last-child{border-bottom:1px solid var(--line)}
+.erow:hover{padding-left:1rem;color:var(--acc)}.en{font:600 1.15rem "Space Grotesk"}.ed{color:var(--mut);font-size:.95rem}.ea{font-weight:600;font-size:.9rem}
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.cert{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}.cert:hover{transform:translateY(-6px);box-shadow:0 26px 50px -30px rgba(22,20,15,.4)}
+.cert .art{aspect-ratio:4/3;display:grid;place-items:center;background:var(--ink);color:var(--bg);position:relative;overflow:hidden;padding:1.5rem;text-align:center}
+.cert .art::before{content:"";position:absolute;inset:12px;border:1px solid rgba(255,255,255,.22);border-radius:12px}.cert .art em{font:italic 2rem "Instrument Serif",serif;color:var(--acc);display:block;margin-bottom:.4rem;position:relative}.cert .art small{letter-spacing:.2em;text-transform:uppercase;font-size:.7rem;opacity:.7;position:relative}
+.cert img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#eee;cursor:zoom-in}
+.cert .ct{padding:1.2rem 1.4rem 1.5rem}.cert h3{font-size:1.1rem;letter-spacing:-.01em}.cert p{color:var(--mut);font-size:.9rem;margin-top:.3rem}
+@media(max-width:860px){.erow{grid-template-columns:1fr;gap:.3rem}}
