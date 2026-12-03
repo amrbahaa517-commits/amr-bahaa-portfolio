@@ -61,12 +61,12 @@
     <div class="sk reveal"><h3>Front-end</h3><p>HTML5, CSS3, JavaScript (ES6+), React, Next.js, Bootstrap, Tailwind CSS, responsive design</p></div>
     <div class="sk reveal d1"><h3>Workflow</h3><p>Git and GitHub, VS Code, Figma-to-code conversion, deploying to Netlify and GitHub Pages</p></div>
     <div class="sk reveal d2"><h3>Also</h3><p>Angular (coursework), networking fundamentals from CCNA training at NTI</p></div>
-    <div class="sk reveal d3"><h3>Languages</h3><p>Arabic (native), English (B1, intermediate)</p></div>
+    <div class="sk reveal d3"><h3>Code languages</h3><p>JavaScript, CSS, Dart, Python, Java, C++ (as stated by Amr; front-end is my main focus)</p></div><div class="sk reveal d4"><h3>Spoken</h3><p>Arabic (native), English (B1, intermediate)</p></div>
   </div>
 </section>
 
 <section class="section" id="certificates">
-  <div class="sh reveal"><p class="eyebrow">03 / Certificates</p><h2>Training and <em>certificates.</em></h2><p class="note">Programs I have completed or am taking. Certificate scans are added as I receive them.</p></div>
+  <div class="sh reveal"><p class="eyebrow">03 / Certificates</p><h2>Training and <em>certificates.</em></h2><p class="note">Training and courses. Scans are shown where I have them.</p></div>
   <div class="certs" id="certs"></div>
 </section>
 
@@ -75,9 +75,9 @@
     <div class="sh reveal"><p class="eyebrow">04 / About</p><h2>Learning fast, <em>building</em> every week.</h2></div>
     <div class="reveal d1">
       <p>I'm a second-year Computer Science student at Damanhour University (Faculty of Computers and Information, 2025 to 2029). I like the part of the web you can see and touch: layout, spacing, small interactions that make a page feel finished.</p>
-      <p>I have not worked at a company yet. What I do have is a growing set of real projects, public code, and training from the Digital Egypt Pioneers Initiative (React), Rowad Misr (Software React) and NTI (CCNA).</p>
-      <p>I'm looking for a junior front-end role, and I take small freelance jobs: landing pages, design-to-code conversion, simple company sites and bug fixes.</p>
-      <ul class="timeline"><li><b>2025 – 2029</b><span>B.Sc. Computers and Information, Computer Science, Damanhour University</span></li><li><b>Training</b><span>React Front-End Development, Digital Egypt Pioneers Initiative (DEPI)</span></li><li><b>Training</b><span>Software React, Rowad Misr Digital Initiative</span></li><li><b>Training</b><span>CCNA: Enterprise Networking, Security and Automation, NTI with Cisco Networking Academy</span></li></ul>
+      <p>Right now I'm a React Front-End Developer Trainee at the Digital Egypt Pioneers Initiative (DEPI), working remotely since August 2026 on responsive, user-friendly web apps. I also have a networking background from NTI (CCNA and a summer training in network infrastructure). The projects on this site are personal practice projects, not client work.</p>
+      <p>I'm looking for opportunities to gain real-world experience with professional teams, so I'm open to a junior front-end role, and I take small freelance jobs: landing pages, design-to-code conversion, simple company sites and bug fixes.</p>
+      <ul class="timeline"><li><b>2025 – 2029</b><span>B.Sc. Computers and Information, Computer Science, Damanhour University</span></li><li><b>Aug 2026 – present</b><span>React Front-End Developer Trainee, Digital Egypt Pioneers Initiative (DEPI), remote. HTML, CSS, JavaScript, Bootstrap and React.js; responsive web design; practical projects.</span></li><li><b>Training</b><span>Software React, Rowad Misr Digital Initiative</span></li><li><b>Training</b><span>CCNA: Enterprise Networking, Security and Automation, NTI with Cisco Networking Academy</span></li></ul>
     </div>
   </div>
 </section>
@@ -86,9 +86,18 @@
   <p class="eyebrow reveal">05 / Contact</p>
   <h2 class="reveal">Have a page in mind?<br><em>Let's build it.</em></h2>
   <a class="mail reveal d1" href="mailto:amrbahaa517@gmail.com">amrbahaa517@gmail.com</a>
-  <div class="soc reveal d2"><a href="https://www.linkedin.com/in/amr-bahaa-dev" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/amrbahaa517-commits" target="_blank" rel="noopener">GitHub ↗</a></div>
+  <div class="soc reveal d2"><a href="https://www.linkedin.com/in/amr-bahaa-hamoudadev" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/amrbahaa517-commits" target="_blank" rel="noopener">GitHub ↗</a></div>
 </section>
 </main>
 <footer><span>© 2026 Amr Bahaa</span><span>Based in Damanhur, Egypt. Demo projects are samples, not client work.</span></footer>
+<div class="bot" id="bot">
+  <button class="bot-fab" id="botFab" aria-label="Chat about Amr" aria-expanded="false"><span class="bf-on">Ask about Amr</span><svg class="bf-x" viewBox="0 0 24 24" width="22" height="22"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <div class="bot-win" id="botWin" role="dialog" aria-label="Chat about Amr" hidden>
+    <div class="bot-head"><b>Ask about Amr</b><small>Quick answers, not a live person</small></div>
+    <div class="bot-msgs" id="botMsgs" aria-live="polite"></div>
+    <div class="bot-chips" id="botChips"></div>
+    <form class="bot-form" id="botForm"><input id="botIn" placeholder="Type a question..." autocomplete="off" aria-label="Your question"><button aria-label="Send">→</button></form>
+  </div>
+</div>
 <script src="script.js"></script>
 </body></html>

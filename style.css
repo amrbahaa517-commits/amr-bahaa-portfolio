@@ -77,3 +77,15 @@ footer{border-top:1px solid var(--line);padding:1.8rem clamp(1rem,5vw,4rem);disp
 .cert img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#eee;cursor:zoom-in}
 .cert .ct{padding:1.2rem 1.4rem 1.5rem}.cert h3{font-size:1.1rem;letter-spacing:-.01em}.cert p{color:var(--mut);font-size:.9rem;margin-top:.3rem}
 @media(max-width:860px){.erow{grid-template-columns:1fr;gap:.3rem}}
+
+.bot{position:fixed;right:1.2rem;bottom:1.2rem;z-index:40;font-family:"Space Grotesk",sans-serif}
+.bot-fab{display:flex;align-items:center;gap:.5rem;background:var(--ink);color:var(--bg);border:0;border-radius:99px;padding:.85rem 1.3rem;font:600 .92rem "Space Grotesk";cursor:pointer;box-shadow:0 14px 30px -12px rgba(22,20,15,.55);transition:.25s}.bot-fab:hover{background:var(--acc);transform:translateY(-2px)}
+.bot-fab .bf-x{display:none}.bot.open .bf-x{display:block}.bot.open .bf-on{display:none}.bot.open .bot-fab{padding:.85rem}
+.bot-win{position:absolute;right:0;bottom:4rem;width:min(370px,calc(100vw - 2.4rem));background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 60px -25px rgba(22,20,15,.5);display:flex;flex-direction:column;overflow:hidden;transform-origin:bottom right;animation:botin .3s cubic-bezier(.2,.8,.2,1)}
+.bot-win[hidden]{display:none}@keyframes botin{from{opacity:0;transform:translateY(12px) scale(.96)}}
+.bot-head{background:var(--ink);color:var(--bg);padding:1rem 1.2rem}.bot-head b{display:block}.bot-head small{opacity:.65}
+.bot-msgs{padding:1rem;display:flex;flex-direction:column;gap:.6rem;max-height:min(46vh,340px);overflow:auto}
+.m{max-width:86%;padding:.6rem .9rem;border-radius:14px;font-size:.92rem;line-height:1.45;animation:botin .25s}.m.b{background:#efe9dc;border-bottom-left-radius:4px}.m.u{background:var(--acc);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}.m a{color:inherit;font-weight:600}
+.bot-chips{display:flex;gap:.4rem;flex-wrap:wrap;padding:0 1rem .8rem}.bot-chips button{border:1px solid var(--line);background:none;border-radius:99px;padding:.3rem .8rem;font:500 .8rem "Space Grotesk";cursor:pointer;color:var(--ink)}.bot-chips button:hover{border-color:var(--acc);color:var(--acc)}
+.bot-form{display:flex;border-top:1px solid var(--line)}.bot-form input{flex:1;border:0;padding:.9rem 1rem;font:400 .92rem "Space Grotesk";background:transparent;outline:none}.bot-form button{border:0;background:none;padding:0 1.1rem;font-size:1.2rem;cursor:pointer;color:var(--acc)}
+@media(max-width:860px){.bot{right:.8rem;bottom:.8rem}}
