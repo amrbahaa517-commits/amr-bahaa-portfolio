@@ -136,7 +136,7 @@ footer{border-top:1px solid var(--line);padding:1.8rem clamp(1rem,5vw,4rem);disp
 .pill{animation:nudge 4s 3s ease-in-out infinite}@keyframes nudge{0%,88%,100%{transform:none}92%{transform:scale(1.08) rotate(-2deg)}96%{transform:scale(1.04) rotate(2deg)}}
 .hero .tag{animation:slidein .8s .2s both}.hero .lead{animation:slidein .9s 1.2s both}.hero .cta{animation:slidein .9s 1.5s both}
 @keyframes slidein{from{opacity:0;transform:translateY(40px)}}
-.hero .serif{display:inline-block;animation:tilt 5s 2.5s ease-in-out infinite}@keyframes tilt{50%{transform:rotate(-2.5deg) translateY(-4px)}}
+
 .chips-row span,.sk li{transition:transform .25s}
 .erow{transition:transform .3s,background .3s,padding .3s}.erow:hover{transform:translateX(10px)}
 @media(max-width:860px){.projects .proj:nth-child(n).reveal{transform:translateY(60px) scale(.95)}}
