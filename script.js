@@ -86,7 +86,6 @@ const h=document.querySelector(".hero");
 addEventListener("scroll",()=>{if(scrollY<innerHeight)h.style.setProperty("--p",scrollY*.12+"px");h.querySelector("h1").style.transform=`translateY(${scrollY*.06}px)`},{passive:true});
 })();
 
-(()=>{const p=document.getElementById("portrait");if(!p)return;p.addEventListener("click",()=>p.classList.toggle("toon"));p.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();p.classList.toggle("toon")}})})();
 
 /* welcome intro, then release the page animations; particles */
 (()=>{
