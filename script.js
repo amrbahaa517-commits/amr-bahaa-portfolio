@@ -86,3 +86,11 @@ addEventListener("scroll",()=>{if(scrollY<innerHeight)h.style.setProperty("--p",
 })();
 
 (()=>{const p=document.getElementById("portrait");if(!p)return;p.addEventListener("click",()=>p.classList.toggle("toon"));p.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();p.classList.toggle("toon")}})})();
+
+/* welcome intro, then release the page animations; particles */
+(()=>{
+const rm=matchMedia("(prefers-reduced-motion:reduce)").matches,intro=document.getElementById("intro");
+const go=()=>{document.body.classList.add("ready");document.body.classList.remove("intro-on");if(intro)setTimeout(()=>intro.classList.add("gone"),200)};
+if(rm||!intro){go()}else{document.body.classList.add("intro-on");setTimeout(go,2700);intro.addEventListener("click",()=>{intro.style.animationDelay="0s";intro.style.animationDuration=".5s";go()})}
+const P=document.getElementById("parts");if(P&&!rm){const n=innerWidth<700?14:26;for(let i=0;i<n;i++){const e=document.createElement("i"),z=4+Math.random()*9;e.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;--dx:${(Math.random()*160-80)|0}px;animation-duration:${9+Math.random()*10}s;animation-delay:${-Math.random()*18}s`;P.appendChild(e)}}
+})();

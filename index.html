@@ -11,7 +11,8 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="bgfx" aria-hidden="true"><i class="o o1"></i><i class="o o2"></i><i class="o o3"></i><i class="dots"></i></div>
+<div class="intro" id="intro" aria-hidden="true"><div class="in-box"><p class="in-top">Hello, and</p><h1 class="in-w"><span>W</span><span>e</span><span>l</span><span>c</span><span>o</span><span>m</span><span>e</span></h1><p class="in-sub">to Amr Bahaa's portfolio</p><i class="in-bar"></i></div></div><noscript><style>.intro{display:none!important}</style></noscript>
+<div class="bgfx" aria-hidden="true"><i class="o o1"></i><i class="o o2"></i><i class="o o3"></i><i class="dots"></i><b class="parts" id="parts"></b></div>
 <div class="progress" id="progress"></div>
 <div class="glow" id="glow"></div>
 <header class="nav" id="nav">
@@ -21,6 +22,12 @@
 </header>
 <main id="top">
 <section class="hero">
+  <figure class="portrait" id="portrait" tabindex="0" aria-label="Portrait of Amr Bahaa. Tap to switch between cartoon and photo.">
+        <span class="p-blob b1"></span><span class="p-blob b2"></span>
+        <div class="p-frame"><img class="p-photo" src="amr-photo.jpg" alt="Amr Bahaa smiling, wearing a dark shirt" loading="lazy" width="640" height="765"><img class="p-cartoon" src="amr-cartoon.jpg" alt="" aria-hidden="true" loading="lazy" width="640" height="765"></div>
+        <span class="p-badge" aria-hidden="true">Hi, I'm Amr</span>
+        <figcaption>Hover or tap me</figcaption>
+      </figure>
   <p class="tag reveal"><span class="pulse"></span>Open to junior front-end roles and freelance work</p>
   <h1 class="split"><span><i>I build</i></span> <span><i>clean,</i></span> <span><i class="serif">responsive</i></span> <span><i>websites</i></span> <span><i>that feel</i></span> <span><i class="serif">good</i></span> <span><i>to use.</i></span></h1>
   <p class="lead reveal d2">Hi, I'm Amr, a junior front-end developer and second-year Computer Science student in Damanhur, Egypt. I turn designs into fast, mobile-friendly pages with HTML, CSS, JavaScript and React.</p>
@@ -74,12 +81,7 @@
 <section class="section" id="about">
   <div class="about">
     <div class="sh reveal"><p class="eyebrow">04 / About</p><h2>Learning fast, <em>building</em> every week.</h2>
-      <figure class="portrait" id="portrait" tabindex="0" aria-label="Portrait of Amr Bahaa. Tap to switch between cartoon and photo.">
-        <span class="p-blob b1"></span><span class="p-blob b2"></span>
-        <div class="p-frame"><img class="p-photo" src="amr-photo.jpg" alt="Amr Bahaa smiling, wearing a dark shirt" loading="lazy" width="640" height="765"><img class="p-cartoon" src="amr-cartoon.jpg" alt="" aria-hidden="true" loading="lazy" width="640" height="765"></div>
-        <span class="p-badge" aria-hidden="true">Hi, I'm Amr</span>
-        <figcaption>Hover or tap: photo ⇄ cartoon filter</figcaption>
-      </figure></div>
+      </div>
     <div class="reveal d1">
       <p>I'm a second-year Computer Science student at Damanhour University (Faculty of Computers and Information, 2025 to 2029). I like the part of the web you can see and touch: layout, spacing, small interactions that make a page feel finished.</p>
       <p>Right now I'm a React Front-End Developer Trainee at the Digital Egypt Pioneers Initiative (DEPI), working remotely since August 2026 on responsive, user-friendly web apps. I also have a networking background from NTI (CCNA and a summer training in network infrastructure). The projects on this site are personal practice projects, not client work.</p>
