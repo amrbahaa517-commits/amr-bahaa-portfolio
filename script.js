@@ -39,3 +39,24 @@ document.getElementById("botChips").innerHTML=chips.map(c=>`<button type="button
 document.getElementById("botChips").onclick=e=>{if(e.target.tagName==="BUTTON")ask(e.target.textContent)};
 document.getElementById("botForm").onsubmit=e=>{e.preventDefault();const i=document.getElementById("botIn");ask(i.value);i.value=""};
 let first=true;document.getElementById("botFab").onclick=function(){const o=bot.classList.toggle("open");win.hidden=!o;this.setAttribute("aria-expanded",o);if(o&&first){first=false;say("Hi, I'm a small helper for this site. Ask me about Amr's skills, projects, training or how to reach him.","b")}};
+
+/* extra motion */
+(()=>{
+const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+document.querySelectorAll(".timeline").forEach(t=>io.observe(t));
+if(rm||!matchMedia("(hover:hover)").matches)return;
+// magnetic buttons
+document.querySelectorAll(".btn,.pill,.soc a").forEach(b=>{
+ b.addEventListener("pointermove",e=>{const r=b.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;b.style.transform=`translate(${x*.18}px,${y*.25}px)`});
+ b.addEventListener("pointerleave",()=>b.style.transform="")});
+// cursor ring
+const ring=document.createElement("div");ring.className="ring";document.body.appendChild(ring);
+let rx=0,ry=0,tx=0,ty=0;
+addEventListener("pointermove",e=>{tx=e.clientX;ty=e.clientY;ring.classList.add("on")});
+document.addEventListener("pointerleave",()=>ring.classList.remove("on"));
+(function f(){rx+=(tx-rx)*.18;ry+=(ty-ry)*.18;ring.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(f)})();
+document.querySelectorAll("a,button,.proj,.cert").forEach(el=>{el.addEventListener("pointerenter",()=>ring.classList.add("big"));el.addEventListener("pointerleave",()=>ring.classList.remove("big"))});
+// hero parallax
+const h=document.querySelector(".hero");
+addEventListener("scroll",()=>{if(scrollY<innerHeight)h.style.setProperty("--p",scrollY*.12+"px");h.querySelector("h1").style.transform=`translateY(${scrollY*.06}px)`},{passive:true});
+})();
