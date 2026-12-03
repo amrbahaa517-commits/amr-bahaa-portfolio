@@ -17,7 +17,7 @@ const certs=[
 document.getElementById("certs").innerHTML=certs.map((c,i)=>`<article class="cert reveal d${i}">${c.img?`<a href="${c.img}" target="_blank" rel="noopener"><img src="${c.img}" alt="Certificate: ${c.t}" loading="lazy"></a>`:`<div class="art"><div><em>${c.a}</em><small>Certificate</small></div></div>`}<div class="ct"><h3>${c.t}</h3><p>${c.o}</p></div></article>`).join("");
 document.querySelectorAll(".cert.reveal").forEach(el=>io.observe(el));
 
-/* Chatbot: scripted answers, no external services */
+/* Chatbot: AI answers via a free keyless endpoint, scripted answers below as fallback */
 const BOT=[
  {k:["skill","tech","stack","know","react","javascript","html","css","tailwind","bootstrap","language","python","java","dart","c++","tool"],a:"Amr works mainly with HTML5, CSS3, JavaScript (ES6+), React, Next.js, Bootstrap and Tailwind CSS, plus Git and GitHub. He also lists Dart, Python, Java and C++ as languages he uses. Front-end is his main focus."},
  {k:["project","work","portfolio","demo","built","build","example"],a:"Four live demo projects, all personal practice projects with fictional brands: Verdea (organic store), Ember Roasters (coffee shop landing page), Pocketwise (expense tracker) and Maison Noor (perfume quiz). See the Work section for live links and code. They are not client work."},
@@ -34,11 +34,35 @@ const bot=document.getElementById("bot"),win=document.getElementById("botWin"),m
 function say(t,w){const d=document.createElement("div");d.className="m "+w;if(w==="u")d.textContent=t;else d.innerHTML=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
 function reply(q){const s=q.toLowerCase();let best=null,sc=0;BOT.forEach(b=>{const n=b.k.filter(k=>s.includes(k)).length;if(n>sc){sc=n;best=b}});
  setTimeout(()=>say(best?best.a:"I only know what is on this site. Try asking about skills, projects, training or contact, or email Amr at <a href='mailto:amrbahaa517@gmail.com'>amrbahaa517@gmail.com</a>.","b"),350)}
-function ask(q){if(!q.trim())return;say(q,"u");reply(q)}
+const FACTS=`Facts about Amr Bahaa (use ONLY these when talking about Amr):
+- Junior front-end developer and second-year Computer Science student at Damanhour University (Faculty of Computers and Information, 2025 to 2029), based in Damanhur, Egypt.
+- Skills: HTML5, CSS3, JavaScript (ES6+), React, Next.js, Bootstrap, Tailwind CSS, Git and GitHub, responsive design, Figma-to-code, deploying to GitHub Pages and Netlify. Angular from coursework. Code languages he says he uses: JavaScript, CSS, Dart, Python, Java, C++.
+- Current: React Front-End Developer Trainee at the Digital Egypt Pioneers Initiative (DEPI), remote, since August 2026.
+- Training: Rowad Misr (Software React); CCNA Enterprise Networking, Security and Automation (NTI with Cisco Networking Academy); 120-hour Network Infrastructure summer training by ITIDA and NTI, 26 July to 20 August 2026, score 90.5%.
+- Languages spoken: Arabic (native), English (B1).
+- Projects: one real project, Organic Store Frontend (October 2026, HTML and CSS). Four demo projects, which are personal practice projects with fictional brands and NOT client work: Verdea (organic store), Ember Roasters (coffee shop landing page), Pocketwise (expense tracker), Maison Noor (perfume quiz). He has no client or company work yet.
+- Open to junior front-end roles and small freelance jobs: landing pages, design-to-code, simple company websites, bug fixes.
+- Contact: email amrbahaa517@gmail.com, WhatsApp via the link in the Contact section, LinkedIn linkedin.com/in/amr-bahaa-hamoudadev, GitHub amrbahaa517-commits, Facebook link in the Contact section.`;
+const SYS=`You are the AI assistant on Amr Bahaa's portfolio website. You can answer any question, about Amr or about anything else (web development, general knowledge, advice). Reply in the same language the user writes in (Arabic or English), briefly and clearly, in plain text. When asked about Amr, use only the facts below. If something about Amr is not in the facts, say you don't know and suggest emailing him. Never invent experience, clients, prices, dates or contact details. Do not give out phone numbers. You are an assistant, not Amr.\n\n`+FACTS;
+const hist=[];let busy=false;
+async function askAI(q){
+ const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),20000);
+ try{
+  const r=await fetch("https://text.pollinations.ai/openai",{method:"POST",headers:{"Content-Type":"application/json"},signal:ctl.signal,body:JSON.stringify({model:"openai-fast",messages:[{role:"system",content:SYS},...hist.slice(-8),{role:"user",content:q}]})});
+  if(!r.ok)throw new Error("http "+r.status);
+  const j=await r.json();const a=(j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content||"").trim();
+  if(!a)throw new Error("empty");return a;
+ }finally{clearTimeout(t)}
+}
+function ask(q){if(!q.trim()||busy)return;q=q.trim().slice(0,500);say(q,"u");busy=true;
+ const th=document.createElement("div");th.className="m b think";th.textContent="Thinking";msgs.appendChild(th);msgs.scrollTop=msgs.scrollHeight;
+ askAI(q).then(a=>{th.remove();const d=document.createElement("div");d.className="m b";d.textContent=a;d.dir="auto";msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;hist.push({role:"user",content:q},{role:"assistant",content:a})})
+ .catch(()=>{th.remove();say("The AI service is not answering right now, so here is my built-in answer (it only covers Amr and this site).","b");reply(q)})
+ .finally(()=>{busy=false})}
 document.getElementById("botChips").innerHTML=chips.map(c=>`<button type="button">${c}</button>`).join("");
 document.getElementById("botChips").onclick=e=>{if(e.target.tagName==="BUTTON")ask(e.target.textContent)};
 document.getElementById("botForm").onsubmit=e=>{e.preventDefault();const i=document.getElementById("botIn");ask(i.value);i.value=""};
-let first=true;document.getElementById("botFab").onclick=function(){const o=bot.classList.toggle("open");win.hidden=!o;this.setAttribute("aria-expanded",o);if(o&&first){first=false;say("Hi, I'm a small helper for this site. Ask me about Amr's skills, projects, training or how to reach him.","b")}};
+let first=true;document.getElementById("botFab").onclick=function(){const o=bot.classList.toggle("open");win.hidden=!o;this.setAttribute("aria-expanded",o);if(o&&first){first=false;say("Hi! I'm an AI assistant. Ask me about Amr's skills, projects, training or contact, or any other question.","b")}};
 
 /* extra motion */
 (()=>{
@@ -60,3 +84,5 @@ document.querySelectorAll("a,button,.proj,.cert").forEach(el=>{el.addEventListen
 const h=document.querySelector(".hero");
 addEventListener("scroll",()=>{if(scrollY<innerHeight)h.style.setProperty("--p",scrollY*.12+"px");h.querySelector("h1").style.transform=`translateY(${scrollY*.06}px)`},{passive:true});
 })();
+
+(()=>{const p=document.getElementById("portrait");if(!p)return;p.addEventListener("click",()=>p.classList.toggle("toon"));p.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();p.classList.toggle("toon")}})})();

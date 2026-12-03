@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="bgfx" aria-hidden="true"><i class="o o1"></i><i class="o o2"></i><i class="o o3"></i><i class="dots"></i></div>
 <div class="progress" id="progress"></div>
 <div class="glow" id="glow"></div>
 <header class="nav" id="nav">
@@ -72,7 +73,13 @@
 
 <section class="section" id="about">
   <div class="about">
-    <div class="sh reveal"><p class="eyebrow">04 / About</p><h2>Learning fast, <em>building</em> every week.</h2></div>
+    <div class="sh reveal"><p class="eyebrow">04 / About</p><h2>Learning fast, <em>building</em> every week.</h2>
+      <figure class="portrait" id="portrait" tabindex="0" aria-label="Portrait of Amr Bahaa. Tap to switch between cartoon and photo.">
+        <span class="p-blob b1"></span><span class="p-blob b2"></span>
+        <div class="p-frame"><img class="p-photo" src="amr-photo.jpg" alt="Amr Bahaa smiling, wearing a dark shirt" loading="lazy" width="640" height="765"><img class="p-cartoon" src="amr-cartoon.jpg" alt="" aria-hidden="true" loading="lazy" width="640" height="765"></div>
+        <span class="p-badge" aria-hidden="true">Hi, I'm Amr</span>
+        <figcaption>Hover or tap: photo ⇄ cartoon filter</figcaption>
+      </figure></div>
     <div class="reveal d1">
       <p>I'm a second-year Computer Science student at Damanhour University (Faculty of Computers and Information, 2025 to 2029). I like the part of the web you can see and touch: layout, spacing, small interactions that make a page feel finished.</p>
       <p>Right now I'm a React Front-End Developer Trainee at the Digital Egypt Pioneers Initiative (DEPI), working remotely since August 2026 on responsive, user-friendly web apps. I also have a networking background from NTI (CCNA and a summer training in network infrastructure). The projects on this site are personal practice projects, not client work.</p>
@@ -91,12 +98,12 @@
 </main>
 <footer><span>© 2026 Amr Bahaa</span><span>Based in Damanhur, Egypt. Demo projects are samples, not client work.</span></footer>
 <div class="bot" id="bot">
-  <button class="bot-fab" id="botFab" aria-label="Chat about Amr" aria-expanded="false"><span class="bf-on">Ask about Amr</span><svg class="bf-x" viewBox="0 0 24 24" width="22" height="22"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <button class="bot-fab" id="botFab" aria-label="Chat about Amr" aria-expanded="false"><span class="bf-on">Ask AI</span><svg class="bf-x" viewBox="0 0 24 24" width="22" height="22"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   <div class="bot-win" id="botWin" role="dialog" aria-label="Chat about Amr" hidden>
-    <div class="bot-head"><b>Ask about Amr</b><small>Quick answers, not a live person</small></div>
+    <div class="bot-head"><b>AI assistant</b><small>Ask about Amr or anything else. AI can make mistakes, and questions go to a free third-party AI service.</small></div>
     <div class="bot-msgs" id="botMsgs" aria-live="polite"></div>
     <div class="bot-chips" id="botChips"></div>
-    <form class="bot-form" id="botForm"><input id="botIn" placeholder="Type a question..." autocomplete="off" aria-label="Your question"><button aria-label="Send">→</button></form>
+    <form class="bot-form" id="botForm"><input id="botIn" placeholder="Ask me anything..." autocomplete="off" aria-label="Your question"><button aria-label="Send">→</button></form>
   </div>
 </div>
 <script src="script.js"></script>

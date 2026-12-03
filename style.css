@@ -142,3 +142,31 @@ footer{border-top:1px solid var(--line);padding:1.8rem clamp(1rem,5vw,4rem);disp
 @media(max-width:860px){.projects .proj:nth-child(n).reveal{transform:translateY(60px) scale(.95)}}
 @media(prefers-reduced-motion:reduce){.reveal{filter:none!important}.mark,.pill,.hero .serif,.logo .lt span{animation:none!important}}
 .proj.wide{display:grid;grid-template-columns:1.25fr 1fr;align-items:stretch}.proj.wide .shot{aspect-ratio:auto;min-height:320px}.proj.wide .info{display:flex;flex-direction:column;justify-content:center}@media(max-width:860px){.proj.wide{display:block}.proj.wide .shot{aspect-ratio:16/10;min-height:0}}
+
+/* animated background */
+.bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bgfx .o{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform}
+.bgfx .o1{width:46vmax;height:46vmax;left:-12vmax;top:-10vmax;background:radial-gradient(circle,#ffcfae,transparent 65%);animation:orb1 22s ease-in-out infinite alternate}
+.bgfx .o2{width:40vmax;height:40vmax;right:-14vmax;top:30vh;background:radial-gradient(circle,#ffe3a8,transparent 65%);animation:orb2 28s ease-in-out infinite alternate}
+.bgfx .o3{width:36vmax;height:36vmax;left:25vw;bottom:-18vmax;background:radial-gradient(circle,#ffb48a,transparent 65%);opacity:.4;animation:orb3 25s ease-in-out infinite alternate}
+.bgfx .dots{position:absolute;inset:-40px;background-image:radial-gradient(rgba(22,20,15,.13) 1.2px,transparent 1.4px);background-size:34px 34px;animation:dotsmove 40s linear infinite;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 15%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 40%,#000 15%,transparent 75%)}
+@keyframes orb1{to{transform:translate(18vw,16vh) scale(1.2)}}@keyframes orb2{to{transform:translate(-20vw,-14vh) scale(1.15)}}@keyframes orb3{to{transform:translate(-18vw,-12vh) scale(1.25)}}
+@keyframes dotsmove{to{transform:translate(34px,34px)}}
+.hero::before,.hero::after{display:none}
+@media(prefers-reduced-motion:reduce){.bgfx .o,.bgfx .dots{animation:none}}
+/* portrait */
+.portrait{position:relative;margin:2.5rem 0 0;width:min(100%,340px);cursor:pointer;outline:none}
+.p-frame{position:relative;aspect-ratio:640/765;border-radius:48% 48% 28px 28px/36% 36% 28px 28px;overflow:hidden;border:2px solid var(--ink);background:#ffd9c2;box-shadow:10px 12px 0 var(--acc);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;animation:pfloat 6s ease-in-out infinite}
+.p-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.p-cartoon{opacity:0}.portrait:hover .p-cartoon,.portrait.toon .p-cartoon,.portrait:focus-visible .p-cartoon{opacity:1}
+.portrait:hover .p-frame{transform:rotate(-2deg) scale(1.02);box-shadow:14px 16px 0 var(--acc)}
+.p-blob{position:absolute;border-radius:50%;z-index:-1;animation:blobmove 9s ease-in-out infinite alternate}
+.p-blob.b1{width:110px;height:110px;left:-38px;bottom:30px;background:#ffd9a8}.p-blob.b2{width:64px;height:64px;right:-18px;top:18px;background:#ffb48a;animation-delay:-4s}
+@keyframes blobmove{to{transform:translate(14px,-18px) scale(1.18)}}
+@keyframes pfloat{50%{transform:translateY(-8px)}}
+.p-badge{position:absolute;left:-14px;top:42px;background:var(--ink);color:#fff;font-size:.82rem;padding:.45rem .9rem;border-radius:99px;transform:rotate(-8deg);animation:badge 4s ease-in-out infinite}
+@keyframes badge{50%{transform:rotate(-3deg) translateY(-5px)}}
+.portrait figcaption{margin-top:1.4rem;font-size:.8rem;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){.p-frame,.p-blob,.p-badge{animation:none}}
+.bot-head small{display:block;font-size:.7rem;line-height:1.35;opacity:.75;margin-top:.2rem}
+.m.b.think{opacity:.6;font-style:italic}.m.b.think::after{content:"";display:inline-block;width:1.2em;animation:dots 1.2s steps(4) infinite;overflow:hidden;vertical-align:bottom}@keyframes dots{from{content:""}33%{content:"."}66%{content:".."}to{content:"..."}}
