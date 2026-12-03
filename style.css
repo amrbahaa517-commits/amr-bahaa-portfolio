@@ -109,8 +109,36 @@ footer{border-top:1px solid var(--line);padding:1.8rem clamp(1rem,5vw,4rem);disp
 .soc a{display:inline-block;transition:transform .3s cubic-bezier(.2,.8,.2,1),color .3s}.soc a:hover{transform:translateY(-4px) rotate(-2deg);color:#ff5f1f}
 .mail{background:linear-gradient(currentColor,currentColor) 0 100%/0 3px no-repeat;transition:background-size .5s}.mail:hover{background-size:100% 3px}
 .counter{font-variant-numeric:tabular-nums}
-.ring{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid #ff5f1f;border-radius:50%;pointer-events:none;z-index:90;opacity:0;transition:opacity .3s,width .25s,height .25s,margin .25s,background .25s}
-.ring.on{opacity:.7}.ring.big{width:60px;height:60px;margin:-30px 0 0 -30px;background:rgba(255,95,31,.1)}
-@media(hover:none){.ring{display:none}}
-@media(prefers-reduced-motion:reduce){.hero::before,.hero::after{animation:none}.timeline li{opacity:1;transform:none}.ring{display:none}}
+.cring{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid #ff5f1f;border-radius:50%;pointer-events:none;z-index:90;opacity:0;transition:opacity .3s,width .25s,height .25s,margin .25s,background .25s}
+.cring.on{opacity:.7}.cring.big{width:60px;height:60px;margin:-30px 0 0 -30px;background:rgba(255,95,31,.1)}
+@media(hover:none){.cring{display:none}}
+@media(prefers-reduced-motion:reduce){.hero::before,.hero::after{animation:none}.timeline li{opacity:1;transform:none}.cring{display:none}}
 .btn b.dl{animation:bob 1.6s ease-in-out infinite}
+
+/* bolder motion, round 2 */
+.reveal{opacity:0;transform:translateY(70px) scale(.94);filter:blur(8px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1),filter .9s}
+.reveal.in{opacity:1;transform:none;filter:none}
+.projects .proj:nth-child(odd).reveal{transform:translateX(-80px) rotate(-1.5deg)}
+.projects .proj:nth-child(even).reveal{transform:translateX(80px) rotate(1.5deg)}
+.projects .proj.reveal.in{transform:none}
+.proj{transition:transform .3s ease-out,box-shadow .3s,border-color .3s}
+.proj:hover{border-color:var(--acc);box-shadow:0 34px 60px -26px rgba(255,95,31,.45)}
+.proj .info h3{transition:transform .3s,color .3s}.proj:hover .info h3{transform:translateX(8px);color:var(--acc)}
+.kind{display:inline-block;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;padding:.25rem .6rem;border-radius:99px;border:1px solid var(--line);margin-left:.6rem;vertical-align:middle;font-weight:600}
+.kind.real{background:var(--acc);border-color:var(--acc);color:#fff}
+.mark{animation:logofloat 4s ease-in-out 2.6s infinite}
+@keyframes logofloat{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-4px) rotate(-6deg)}60%{transform:translateY(1px) rotate(4deg)}}
+.logo .lt span{display:inline-block;animation:dotjump 3.2s 3s ease-in-out infinite}
+@keyframes dotjump{0%,70%,100%{transform:none}80%{transform:translateY(-6px)}90%{transform:translateY(0)}}
+.nav a:not(.pill),#links a:not(.pill){position:relative}
+#links a:not(.pill)::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+#links a:not(.pill):hover::after,#links a.on::after{transform:scaleX(1)}
+.pill{animation:nudge 4s 3s ease-in-out infinite}@keyframes nudge{0%,88%,100%{transform:none}92%{transform:scale(1.08) rotate(-2deg)}96%{transform:scale(1.04) rotate(2deg)}}
+.hero .tag{animation:slidein .8s .2s both}.hero .lead{animation:slidein .9s 1.2s both}.hero .cta{animation:slidein .9s 1.5s both}
+@keyframes slidein{from{opacity:0;transform:translateY(40px)}}
+.hero .serif{display:inline-block;animation:tilt 5s 2.5s ease-in-out infinite}@keyframes tilt{50%{transform:rotate(-2.5deg) translateY(-4px)}}
+.chips-row span,.sk li{transition:transform .25s}
+.erow{transition:transform .3s,background .3s,padding .3s}.erow:hover{transform:translateX(10px)}
+@media(max-width:860px){.projects .proj:nth-child(n).reveal{transform:translateY(60px) scale(.95)}}
+@media(prefers-reduced-motion:reduce){.reveal{filter:none!important}.mark,.pill,.hero .serif,.logo .lt span{animation:none!important}}
+.proj.wide{display:grid;grid-template-columns:1.25fr 1fr;align-items:stretch}.proj.wide .shot{aspect-ratio:auto;min-height:320px}.proj.wide .info{display:flex;flex-direction:column;justify-content:center}@media(max-width:860px){.proj.wide{display:block}.proj.wide .shot{aspect-ratio:16/10;min-height:0}}

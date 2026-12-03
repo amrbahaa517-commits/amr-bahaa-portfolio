@@ -50,7 +50,7 @@ document.querySelectorAll(".btn,.pill,.soc a").forEach(b=>{
  b.addEventListener("pointermove",e=>{const r=b.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;b.style.transform=`translate(${x*.18}px,${y*.25}px)`});
  b.addEventListener("pointerleave",()=>b.style.transform="")});
 // cursor ring
-const ring=document.createElement("div");ring.className="ring";document.body.appendChild(ring);
+const ring=document.createElement("div");ring.className="cring";document.body.appendChild(ring);
 let rx=0,ry=0,tx=0,ty=0;
 addEventListener("pointermove",e=>{tx=e.clientX;ty=e.clientY;ring.classList.add("on")});
 document.addEventListener("pointerleave",()=>ring.classList.remove("on"));
