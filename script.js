@@ -14,8 +14,9 @@ const certs=[
  {t:"React Front-End Developer Trainee",o:"Digital Egypt Pioneers Initiative (DEPI), remote, Aug 2026 to present. In progress, certificate not issued yet.",a:"DEPI · in progress"},
  {t:"Software React",o:"Rowad Misr Digital Initiative",a:"Rowad Misr"},
  {t:"CCNA: Enterprise Networking, Security and Automation",o:"National Telecommunication Institute (NTI), Cisco Networking Academy. Completed 22 Aug 2026",img:"cert-ccna.jpg"}];
-document.getElementById("certs").innerHTML=certs.map((c,i)=>`<article class="cert reveal d${i}">${c.img?`<a href="${c.img}" target="_blank" rel="noopener"><img src="${c.img}" alt="Certificate: ${c.t}" loading="lazy"></a>`:`<div class="art"><div><em>${c.a}</em><small>Certificate</small></div></div>`}<div class="ct"><h3>${c.t}</h3><p>${c.o}</p></div></article>`).join("");
-document.querySelectorAll(".cert.reveal").forEach(el=>io.observe(el));
+let certsInit=false;
+window.renderCerts=(l)=>{const tr=window.I18N?s=>I18N.tr(s,l||I18N.lang):s=>s;document.getElementById("certs").innerHTML=certs.map((c,i)=>`<article class="cert reveal${certsInit?" in":""} d${i}">${c.img?`<a href="${c.img}" target="_blank" rel="noopener"><img src="${c.img}" alt="${tr("Certificate")}: ${c.t}" loading="lazy"></a>`:`<div class="art"><div><em>${tr(c.a)}</em><small>${tr("Certificate")}</small></div></div>`}<div class="ct"><h3>${tr(c.t)}</h3><p>${tr(c.o)}</p></div></article>`).join("");document.querySelectorAll(".cert.reveal:not(.in)").forEach(el=>io.observe(el));certsInit=true};
+window.renderCerts("en");
 
 /* Chatbot: AI answers via a free keyless endpoint, scripted answers below as fallback */
 const BOT=[
@@ -55,14 +56,14 @@ async function askAI(q){
  }finally{clearTimeout(t)}
 }
 function ask(q){if(!q.trim()||busy)return;q=q.trim().slice(0,500);say(q,"u");busy=true;
- const th=document.createElement("div");th.className="m b think";th.textContent="Thinking";msgs.appendChild(th);msgs.scrollTop=msgs.scrollHeight;
+ const th=document.createElement("div");th.className="m b think";th.textContent=I18N.tr("Thinking");msgs.appendChild(th);msgs.scrollTop=msgs.scrollHeight;
  askAI(q).then(a=>{th.remove();const d=document.createElement("div");d.className="m b";d.textContent=a;d.dir="auto";msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;hist.push({role:"user",content:q},{role:"assistant",content:a})})
- .catch(()=>{th.remove();say("The AI service is not answering right now, so here is my built-in answer (it only covers Amr and this site).","b");reply(q)})
+ .catch(()=>{th.remove();if(I18N.lang==="en"){say("The AI service is not answering right now, so here is my built-in answer (it only covers Amr and this site).","b");reply(q)}else say(I18N.tr("The AI service is not answering right now. Email Amr at amrbahaa517@gmail.com, or see the Work, Skills and Certificates sections."),"b")})
  .finally(()=>{busy=false})}
-document.getElementById("botChips").innerHTML=chips.map(c=>`<button type="button">${c}</button>`).join("");
+window.renderChips=()=>{document.getElementById("botChips").innerHTML=chips.map(c=>`<button type="button">${I18N.tr(c)}</button>`).join("")};renderChips();
 document.getElementById("botChips").onclick=e=>{if(e.target.tagName==="BUTTON")ask(e.target.textContent)};
 document.getElementById("botForm").onsubmit=e=>{e.preventDefault();const i=document.getElementById("botIn");ask(i.value);i.value=""};
-let first=true;document.getElementById("botFab").onclick=function(){const o=bot.classList.toggle("open");win.hidden=!o;this.setAttribute("aria-expanded",o);if(o&&first){first=false;say("Hi! I'm an AI assistant. Ask me about Amr's skills, projects, training or contact, or any other question.","b")}};
+let first=true;document.getElementById("botFab").onclick=function(){const o=bot.classList.toggle("open");win.hidden=!o;this.setAttribute("aria-expanded",o);if(o&&first){first=false;say(I18N.tr("Hi! I'm an AI assistant. Ask me about Amr's skills, projects, training or contact, or any other question."),"b")}};
 
 /* extra motion */
 (()=>{
@@ -93,4 +94,20 @@ const rm=matchMedia("(prefers-reduced-motion:reduce)").matches,intro=document.ge
 const go=()=>{document.body.classList.add("ready");document.body.classList.remove("intro-on");if(intro)setTimeout(()=>intro.classList.add("gone"),200)};
 if(rm||!intro){go()}else{document.body.classList.add("intro-on");setTimeout(go,2700);intro.addEventListener("click",()=>{intro.style.animationDelay="0s";intro.style.animationDuration=".5s";go()})}
 const P=document.getElementById("parts");if(P&&!rm){const n=innerWidth<700?14:26;for(let i=0;i<n;i++){const e=document.createElement("i"),z=4+Math.random()*9;e.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;--dx:${(Math.random()*160-80)|0}px;animation-duration:${9+Math.random()*10}s;animation-delay:${-Math.random()*18}s`;P.appendChild(e)}}
+})();
+
+/* language + theme switchers */
+(()=>{
+const menu=document.getElementById("langMenu"),btn=document.getElementById("langBtn");
+menu.innerHTML=I18N.LANGS.map(x=>`<li><button type="button" data-l="${x[0]}" lang="${x[0]}">${x[1]}</button></li>`).join("");
+const close=()=>{menu.hidden=true;btn.setAttribute("aria-expanded","false")};
+btn.onclick=e=>{e.stopPropagation();menu.hidden=!menu.hidden;btn.setAttribute("aria-expanded",String(!menu.hidden))};
+menu.onclick=e=>{const b=e.target.closest("button");if(b){I18N.apply(b.dataset.l);close()}};
+document.addEventListener("click",close);document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+const tb=document.getElementById("themeBtn");
+tb.onclick=()=>{const d=document.documentElement,dark=d.dataset.theme!=="dark";if(dark)d.dataset.theme="dark";else delete d.dataset.theme;try{localStorage.setItem("theme",dark?"dark":"light")}catch(e){}tb.setAttribute("aria-label",I18N.tr(dark?"Light mode":"Dark mode"))};
+let l="en";try{l=localStorage.getItem("lang")||"en"}catch(e){}
+const q=new URLSearchParams(location.search).get("lang");if(q&&I18N.LANGS.some(x=>x[0]===q))l=q;
+if(!I18N.LANGS.some(x=>x[0]===l))l="en";
+I18N.apply(l);
 })();

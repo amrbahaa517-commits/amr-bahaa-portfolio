@@ -8,6 +8,8 @@
 <meta property="og:title" content="Amr Bahaa | Junior Front-End Developer"><meta property="og:description" content="Responsive websites and small web apps, built with clean HTML, CSS and JavaScript.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Manrope:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("theme");if(/[?&]theme=dark/.test(location.search))t="dark";if(t==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -18,6 +20,7 @@
 <header class="nav" id="nav">
   <a class="logo" href="#top" aria-label="Amr Bahaa, home"><svg class="mark" viewBox="0 0 44 44" width="40" height="40" aria-hidden="true"><rect class="ring" x="2" y="2" width="40" height="40" rx="13" pathLength="1"/><path class="ltr" pathLength="1" d="M9 31 L17 12 L25 31 M12.5 24 H21.5"/><path class="ltr l2" pathLength="1" d="M28 12 V31 M28 12 H33 Q38 12 38 17 Q38 21.5 33 21.5 H28 M33 21.5 Q39 21.5 39 26.5 Q39 31 33 31 H28"/><circle class="dot" cx="40" cy="6" r="3.2"/></svg><span class="lt">amr<span>.</span>bahaa</span></a>
   <nav id="links"><a href="#work">Work</a><a href="#skills">Skills</a><a href="#certificates">Certificates</a><a href="#about">About</a><a href="#contact" class="pill">Say hello</a></nav>
+  <div class="tools"><div class="lang"><button id="langBtn" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><b>EN</b></button><ul id="langMenu" hidden></ul></div><button class="themebtn" id="themeBtn" aria-label="Dark mode"><svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button></div>
   <button class="burger" id="burger" aria-label="Menu"><i></i><i></i></button>
 </header>
 <main id="top">
@@ -28,11 +31,11 @@
         <span class="p-badge" aria-hidden="true">Hi, I'm Amr</span>
         <figcaption>Hover or tap me</figcaption>
       </figure>
-  <p class="tag reveal"><span class="pulse"></span>Open to junior front-end roles and freelance work</p>
+  <p class="tag reveal"><span class="pulse"></span><i class="tg">Open to junior front-end roles and freelance work</i></p>
   <h1 class="split"><span><i>I build</i></span> <span><i>clean,</i></span> <span><i class="serif">responsive</i></span> <span><i>websites</i></span> <span><i>that feel</i></span> <span><i class="serif">good</i></span> <span><i>to use.</i></span></h1>
   <p class="lead reveal d2">Hi, I'm Amr, a junior front-end developer and second-year Computer Science student in Damanhur, Egypt. I turn designs into fast, mobile-friendly pages with HTML, CSS, JavaScript and React.</p>
-  <div class="cta reveal d3"><a class="btn" href="#work">See my work <b>↓</b></a><a class="btn ghost" href="Amr_Bahaa_CV.pdf" target="_blank" rel="noopener">CV <b class="dl">↓</b></a></div>
-  <div class="scroll reveal d4"><span></span>Scroll</div>
+  <div class="cta reveal d3"><a class="btn" href="#work"><span class="bt">See my work</span> <b>↓</b></a><a class="btn ghost" href="Amr_Bahaa_CV.pdf" target="_blank" rel="noopener">CV <b class="dl">↓</b></a></div>
+  <div class="scroll reveal d4"><span></span><i class="sc">Scroll</i></div>
 </section>
 
 <div class="marquee" aria-hidden="true"><div class="track"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>React</span><span>Next.js</span><span>Tailwind CSS</span><span>Bootstrap</span><span>Git &amp; GitHub</span><span>Responsive design</span><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>React</span><span>Next.js</span><span>Tailwind CSS</span><span>Bootstrap</span><span>Git &amp; GitHub</span><span>Responsive design</span></div></div>
@@ -108,5 +111,6 @@
     <form class="bot-form" id="botForm"><input id="botIn" placeholder="Ask me anything..." autocomplete="off" aria-label="Your question"><button aria-label="Send">→</button></form>
   </div>
 </div>
+<script src="i18n.js"></script>
 <script src="script.js"></script>
 </body></html>
