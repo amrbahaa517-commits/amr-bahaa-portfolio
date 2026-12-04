@@ -297,7 +297,7 @@ html,body,.card,.proj,.cert,.tag,#langBtn,.themebtn{transition:background-color 
  .marquee .track span{font-size:1.35rem}
  .marquee .track span::after{margin-left:1.4rem;margin-right:1.4rem}
  .marquee .track .dup{display:none}
- .marquee .track span:nth-last-child(n+1):last-of-type::after{display:none}
+ .marquee:not(.play) .track span:nth-child(13)::after{display:none}
  .mq-toggle{display:block;margin:.8rem auto 0;background:none;border:1px solid #6b6454;color:var(--bg);border-radius:99px;padding:.35rem 1rem;font:500 .8rem "Space Grotesk",sans-serif;cursor:pointer}
  .mq-toggle:hover,.mq-toggle:focus-visible{border-color:var(--acc);color:var(--acc);outline:none}
  .marquee.play .track{animation:slide 26s linear infinite!important;width:max-content;flex-wrap:nowrap;justify-content:flex-start;gap:3rem;padding:0 3rem 0 0}
