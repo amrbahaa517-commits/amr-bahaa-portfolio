@@ -13,9 +13,9 @@ const certs=[
  {t:"Network Infrastructure, summer training",o:"ITIDA and NTI. 26 July to 20 August 2026, 120 hours, score 90.5%",img:"cert-network-infrastructure.jpg"},
  {t:"React Front-End Developer Trainee",o:"Digital Egypt Pioneers Initiative (DEPI), remote, Aug 2026 to present. In progress, certificate not issued yet.",a:"DEPI · in progress"},
  {t:"Software React",o:"Rowad Misr Digital Initiative",a:"Rowad Misr"},
- {t:"CCNA: Enterprise Networking, Security and Automation",o:"National Telecommunication Institute (NTI), Cisco Networking Academy. Completed 22 Aug 2026",img:"cert-ccna.jpg"}];
+ {t:"CCNA: Enterprise Networking, Security and Automation",o:"National Telecommunication Institute (NTI), Cisco Networking Academy. Completed 22 Aug 2026"}];
 let certsInit=false;
-window.renderCerts=(l)=>{const tr=window.I18N?s=>I18N.tr(s,l||I18N.lang):s=>s;document.getElementById("certs").innerHTML=certs.map((c,i)=>`<article class="cert reveal${certsInit?" in":""} d${i}">${c.img?`<a href="${c.img}" target="_blank" rel="noopener"><img src="${c.img}" alt="${tr("Certificate")}: ${c.t}" loading="lazy"></a>`:`<div class="art"><div><em>${tr(c.a)}</em><small>${tr("Certificate")}</small></div></div>`}<div class="ct"><h3>${tr(c.t)}</h3><p>${tr(c.o)}</p></div></article>`).join("");document.querySelectorAll(".cert.reveal:not(.in)").forEach(el=>io.observe(el));certsInit=true};
+window.renderCerts=(l)=>{const tr=window.I18N?s=>I18N.tr(s,l||I18N.lang):s=>s;document.getElementById("certs").innerHTML=certs.map((c,i)=>`<article class="cert${c.img?"":" txt"} reveal${certsInit?" in":""} d${i}">${c.img?`<a href="${c.img}" target="_blank" rel="noopener"><img src="${c.img}" alt="${tr("Certificate")}: ${c.t}" loading="lazy"></a>`:""}<div class="ct"><h3>${tr(c.t)}</h3><p>${tr(c.o)}</p></div></article>`).join("");document.querySelectorAll(".cert.reveal:not(.in)").forEach(el=>io.observe(el));certsInit=true};
 window.renderCerts("en");
 
 /* Chatbot: AI answers via a free keyless endpoint, scripted answers below as fallback */
