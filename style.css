@@ -29,7 +29,7 @@ h1 .serif{color:var(--acc);letter-spacing:-.02em;font-size:1.06em}
 .btn.ghost{background:none;color:var(--ink);border-color:var(--ink)}.btn.ghost:hover{background:var(--ink);color:var(--bg)}
 .scroll{position:absolute;left:clamp(1rem,5vw,4rem);bottom:2rem;display:flex;align-items:center;gap:.8rem;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}.scroll span{width:46px;height:1px;background:var(--mut);transform-origin:left;animation:line 2.2s ease-in-out infinite}@keyframes line{0%{transform:scaleX(0)}60%,100%{transform:scaleX(1)}}
 .marquee{border-block:1px solid var(--ink);background:var(--ink);color:var(--bg);overflow:hidden;padding:1rem 0}
-.track{display:flex;gap:3rem;width:max-content;animation:slide 32s linear infinite}.track span{font:400 1.7rem "Instrument Serif",serif;font-style:italic;white-space:nowrap}.track span::after{content:"✦";color:var(--acc);margin-left:3rem;font-style:normal;font-size:1rem}
+.track{display:flex;gap:3rem;padding-right:3rem;width:max-content;animation:slide 26s linear infinite}.track span{font:400 1.7rem "Instrument Serif",serif;font-style:italic;white-space:nowrap}.track span::after{content:"✦";color:var(--acc);margin-left:3rem;font-style:normal;font-size:1rem}
 @keyframes slide{to{transform:translateX(-50%)}}
 .section{padding:7rem clamp(1rem,5vw,4rem);max-width:1300px;margin:auto}.section.dark{max-width:none;background:var(--ink);color:var(--bg)}.section.dark>*{max-width:1200px;margin-inline:auto}
 .eyebrow{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);font-weight:600;margin-bottom:1rem}
@@ -288,3 +288,19 @@ html,body,.card,.proj,.cert,.tag,#langBtn,.themebtn{transition:background-color 
 .cert.txt{border-left:4px solid var(--acc,#ff5a1f)}.cert.txt .ct{padding:1.6rem 1.6rem 1.7rem}.cert.txt h3{font-size:1.2rem}
 .certs{align-items:start}
 @media(max-width:560px){.proj .info .n{display:none}}
+
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.marquee{position:relative}
+.mq-toggle{display:none}
+@media(prefers-reduced-motion:reduce){
+ .marquee .track{animation:none!important;transform:none!important;width:auto;flex-wrap:wrap;justify-content:center;gap:.4rem 0;padding:0 clamp(1rem,5vw,4rem)}
+ .marquee .track span{font-size:1.35rem}
+ .marquee .track span::after{margin-left:1.4rem;margin-right:1.4rem}
+ .marquee .track .dup{display:none}
+ .marquee .track span:nth-last-child(n+1):last-of-type::after{display:none}
+ .mq-toggle{display:block;margin:.8rem auto 0;background:none;border:1px solid #6b6454;color:var(--bg);border-radius:99px;padding:.35rem 1rem;font:500 .8rem "Space Grotesk",sans-serif;cursor:pointer}
+ .mq-toggle:hover,.mq-toggle:focus-visible{border-color:var(--acc);color:var(--acc);outline:none}
+ .marquee.play .track{animation:slide 26s linear infinite!important;width:max-content;flex-wrap:nowrap;justify-content:flex-start;gap:3rem;padding:0 3rem 0 0}
+ .marquee.play .track .dup{display:inline}
+ .marquee.play .track span::after{margin-left:3rem;margin-right:0}
+}
