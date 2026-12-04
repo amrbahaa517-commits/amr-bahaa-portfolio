@@ -287,3 +287,4 @@ html,body,.card,.proj,.cert,.tag,#langBtn,.themebtn{transition:background-color 
 
 .cert.txt{border-left:4px solid var(--acc,#ff5a1f)}.cert.txt .ct{padding:1.6rem 1.6rem 1.7rem}.cert.txt h3{font-size:1.2rem}
 .certs{align-items:start}
+@media(max-width:560px){.proj .info .n{display:none}}
