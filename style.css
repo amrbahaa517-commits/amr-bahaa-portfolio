@@ -286,3 +286,4 @@ html,body,.card,.proj,.cert,.tag,#langBtn,.themebtn{transition:background-color 
 .portrait{cursor:default}.portrait:hover .p-frame{transform:none;box-shadow:10px 12px 0 var(--acc)}
 
 .cert.txt{border-left:4px solid var(--acc,#ff5a1f)}.cert.txt .ct{padding:1.6rem 1.6rem 1.7rem}.cert.txt h3{font-size:1.2rem}
+.certs{align-items:start}
