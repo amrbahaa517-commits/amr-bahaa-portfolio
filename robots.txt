@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://amrbahaa517-commits.github.io/amr-bahaa-portfolio/sitemap.xml
